@@ -95,7 +95,7 @@ Please provide the following information with your report:
 
 ### Response SLA & Mitigation Timeline
 
-Security reports are prioritized with strict response commitments:
+Security reports are prioritized with these response goals:
 - **Response SLA:** Initial acknowledgment within **48 hours** of submission.
 - **Triage Goal:** Formal triage, severity assessment, and mitigation roadmap within **5 business days**.
 - **Patch Release:** Verified security fixes are expedited via patch releases and documented in GitHub Security Advisories.
