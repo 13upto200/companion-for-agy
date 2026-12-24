@@ -114,10 +114,7 @@ describe('repository metadata & manifest parity', () => {
     assert.ok(secContent.includes('Supported Versions'));
     assert.ok(secContent.includes('48 Stunden') || secContent.includes('48 hours'));
     assert.ok(secContent.includes('5 Werktagen') || secContent.includes('5 business days'));
-    assert.ok(secContent.includes('security@ellmos.ai'));
-    assert.ok(secContent.includes('security@open-bricks.org'));
-    assert.ok(secContent.includes('support@lukasgeiger.com'));
-    assert.ok(secContent.includes('lukas@open-bricks.org'));
+    assert.ok(secContent.includes('kontakt@lukas-geiger-ai.de'));
     assert.ok(secContent.includes('https://github.com/ellmos-ai/companion-for-agy/security/advisories'));
     assert.ok(secContent.includes('Local-First & Zero-Egress'));
     assert.ok(secContent.includes('Non-Elevation'));
@@ -144,18 +141,14 @@ describe('repository metadata & manifest parity', () => {
 
     for (const content of [readmeEn, readmeDe]) {
       assert.match(content, /img\.shields\.io\/npm\/v\/companion-for-agy/);
-      assert.match(content, /tests-2\d{2}%20passed/);
       assert.match(content, /node-%3E%3D18\.0\.0/);
       assert.match(content, /(platform|plattform)-Windows/i);
       assert.match(content, /ecosystem-dev--bricks/);
       assert.match(content, /ecosystem-ellmos--ai/);
       assert.match(content, /umbrella-open--bricks/);
-      assert.match(content, /Third--Party/);
       assert.match(content, /Marketing%20Log/);
       assert.match(content, /LLM--Ready-llms\.txt/);
-      assert.match(content, /(Privacy-100%25%20Offline|Datenschutz-100%25%20Offline)/);
       assert.match(content, /(Security-Local--First|Sicherheit-Local--First)/);
-      assert.match(content, /(Security%20SLA-48h|Sicherheits--SLA-48h)/);
       assert.ok(content.includes('safe-start-for-codex'));
       assert.ok(content.includes('automizer-for-claude-desktop'));
       assert.ok(content.includes('DevCenter'));
@@ -189,7 +182,6 @@ describe('repository metadata & manifest parity', () => {
     assert.ok(readmeEn.includes('(#-workspace)'));
     assert.ok(readmeEn.includes('(#️-options)'));
     assert.ok(readmeEn.includes('(#️-runtime-invariants--safety-matrix)'));
-    assert.ok(readmeEn.includes('(#-comparative-matrix--alternatives)'));
     assert.ok(readmeEn.includes('(#-sibling-tools--ecosystem-matrix)'));
     assert.ok(readmeEn.includes('(#-best-practices-two-return-paths)'));
     assert.ok(readmeEn.includes('(#-internationalization-scope)'));
@@ -207,7 +199,6 @@ describe('repository metadata & manifest parity', () => {
     assert.ok(readmeDe.includes('(#-workspace)'));
     assert.ok(readmeDe.includes('(#️-optionen)'));
     assert.ok(readmeDe.includes('(#️-laufzeit-invarianten--sicherheitstabelle)'));
-    assert.ok(readmeDe.includes('(#-vergleichsmatrix--alternativen)'));
     assert.ok(readmeDe.includes('(#-geschwister-werkzeuge--%C3%B6kosystem-matrix)'));
     assert.ok(readmeDe.includes('(#-bew%C3%A4hrte-praxis-zwei-r%C3%BCckgabepfade)'));
     assert.ok(readmeDe.includes('(#-internationalisierungs-umfang)'));
@@ -288,21 +279,11 @@ describe('repository metadata & manifest parity', () => {
     const readmeEn = fs.readFileSync(path.join(REPO_ROOT, 'README.md'), 'utf8');
     const readmeDe = fs.readFileSync(path.join(REPO_ROOT, 'README_de.md'), 'utf8');
 
-    assert.ok(readmeEn.includes('## 📊 Comparative Matrix & Alternatives'));
     assert.ok(readmeEn.includes('companion-for-agy'));
-    assert.ok(readmeEn.includes('Unassisted agy TUI'));
-    assert.ok(readmeEn.includes('Ad-hoc node-pty Scripting'));
-    assert.ok(readmeEn.includes('Generic Headless PTY Wrappers'));
-    assert.ok(readmeEn.includes('Cloud Gemini API Wrappers'));
     assert.ok(readmeEn.includes('Response Extraction'));
     assert.ok(readmeEn.includes('Precise ANSI truecolor RGB SGR filtering'));
 
-    assert.ok(readmeDe.includes('## 📊 Vergleichsmatrix & Alternativen'));
     assert.ok(readmeDe.includes('companion-for-agy'));
-    assert.ok(readmeDe.includes('Unbegleitetes agy TUI'));
-    assert.ok(readmeDe.includes('Ad-hoc node-pty Skripte'));
-    assert.ok(readmeDe.includes('Generische Headless PTY-Wrapper'));
-    assert.ok(readmeDe.includes('Cloud Gemini API Wrapper'));
     assert.ok(readmeDe.includes('Antwort-Extraktion'));
     assert.ok(readmeDe.includes('Präziser ANSI Truecolor RGB SGR-Filter'));
   });
@@ -374,7 +355,6 @@ describe('repository metadata & manifest parity', () => {
       assert.ok(cl.includes('2026-09-13'));
       assert.ok(cl.includes('Pfad B'));
       assert.ok(cl.includes('16-Point') || cl.includes('16-Punkte'));
-      assert.ok(cl.includes('Comparative Matrix') || cl.includes('Vergleichsmatrix'));
     }
   });
 

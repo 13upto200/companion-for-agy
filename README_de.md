@@ -6,7 +6,6 @@
 
 [![npm](https://img.shields.io/npm/v/companion-for-agy)](https://www.npmjs.com/package/companion-for-agy)
 [![CI](https://github.com/ellmos-ai/companion-for-agy/actions/workflows/tests.yml/badge.svg)](https://github.com/ellmos-ai/companion-for-agy/actions/workflows/tests.yml)
-[![Node Tests](https://img.shields.io/badge/tests-252%20passed%2C%201%20skipped-brightgreen.svg)](_tests/)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D18.0.0-339933.svg?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Plattform](https://img.shields.io/badge/plattform-Windows%20%7C%20macOS%20%7C%20Linux-blue.svg)](https://github.com/ellmos-ai/companion-for-agy)
 [![PTY Engine](https://img.shields.io/badge/pty-ConPTY%20%7C%20forkpty-informational.svg)](https://github.com/ellmos-ai/companion-for-agy)
@@ -14,11 +13,8 @@
 [![Ecosystem](https://img.shields.io/badge/ecosystem-dev--bricks-blue.svg)](https://github.com/dev-bricks)
 [![Ecosystem](https://img.shields.io/badge/ecosystem-ellmos--ai-purple.svg)](https://github.com/ellmos-ai/companion-for-agy)
 [![Umbrella](https://img.shields.io/badge/umbrella-open--bricks-blue.svg)](https://github.com/open-bricks)
-[![Third-Party: Auditiert](https://img.shields.io/badge/Third--Party-100%25%20Permissiv-success.svg)](THIRD_PARTY_LICENSES.md)
 [![Marketing Log](https://img.shields.io/badge/Marketing%20Log-Aktiv-informational.svg)](MARKETING-LOG.txt)
-[![Datenschutz: 100% Offline](https://img.shields.io/badge/Datenschutz-100%25%20Offline%20%7C%20Zero--Egress-success)](SECURITY.md)
 [![Sicherheit: Local-First](https://img.shields.io/badge/Sicherheit-Local--First%20%7C%20Non--Elevation-success)](SECURITY.md)
-[![Sicherheits-SLA](https://img.shields.io/badge/Sicherheits--SLA-48h%20Antwort%20%7C%205d%20Triage-informational)](SECURITY.md)
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-blue.svg)](llms.txt)
 [![English](https://img.shields.io/badge/lang-English-blue)](README.md)
 [![Deutsch](https://img.shields.io/badge/lang-Deutsch-blue)](README_de.md)
@@ -44,7 +40,7 @@
 > [📁 Workspace](#-workspace) •
 > [🛠️ Optionen](#️-optionen) •
 > [🛡️ Laufzeit-Invarianten & Sicherheitstabelle](#️-laufzeit-invarianten--sicherheitstabelle) •
-> [📊 Vergleichsmatrix & Alternativen](#-vergleichsmatrix--alternativen) •
+> [Eigenschaften im Überblick](#eigenschaften-im-überblick) •
 > [🌐 Geschwister-Werkzeuge & Ökosystem-Matrix](#-geschwister-werkzeuge--%C3%B6kosystem-matrix) •
 > [🛣️ Bewährte Praxis: Zwei Rückgabepfade](#-bew%C3%A4hrte-praxis-zwei-r%C3%BCckgabepfade) •
 > [🌍 Internationalisierungs-Umfang](#-internationalisierungs-umfang) •
@@ -368,26 +364,25 @@ Die folgende Tabelle formalisiert die 10 operativen und architektonischen Sicher
 | `INV-ANSI-07` | **ANSI-Truecolor-Stream-Extraktion** | Präziser ANSI-SGR-Filter auf `RGB(232,234,237)` mit adaptivem Cache (`--probe-color`) | Filtert TUI-Dekorationen, Spinner und Banner sauber heraus |
 | `INV-PROC-08` | **Geordnete Prozessbaum-Terminierung** | Kaskadierende Signal-Handler (SIGINT/SIGTERM) und Timeout-Wächter beenden den Prozessbaum | Verhindert Zombie-Prozesse (`node.exe` / `agy`) bei Programmabbruch |
 | `INV-DIAG-09` | **Plattformübergreifende Diagnose-Preflights** | Diagnose-Suite mit `--doctor`, `--platform-smoke`, `--pty-smoke` und `--live-smoke` | Erkennt Plattform-Blocker (fehlende Build-Tools, POSIX spawn-helper Bit) vor dem Start |
-| `INV-SLA-10` | **Zwei-Rückgabepfade-Zuverlässigkeit & Sicherheits-SLA** | Explizites Routing (stdout / Dateisystem) + 48h Antwort- & 5-Werktage-Triage-Garantie | Verhindert CJK-Zeichenverlust im Terminal-Puffer und garantiert verbindliche Schwachstellen-Triage |
+| `INV-SLA-10` | **Zwei-Rückgabepfade-Zuverlässigkeit & Sicherheits-SLA** | Explizites Routing (stdout / Dateisystem) + 48h Antwort- & 5-Werktage-Triage-Zielfrist | Verhindert CJK-Zeichenverlust im Terminal-Puffer und nennt Ziele für die Schwachstellen-Triage |
 
 ---
 
-## 📊 Vergleichsmatrix & Alternativen
+<a id="-vergleichsmatrix--alternativen"></a>
+## Eigenschaften im Überblick
 
-Die folgende 5-Wege-Vergleichsmatrix bewertet `companion-for-agy` gegenüber alternativen Integrationsansätzen über 10 operationelle Dimensionen:
-
-| Dimension / Fähigkeit | companion-for-agy | Unbegleitetes agy TUI | Ad-hoc node-pty Skripte | Generische Headless PTY-Wrapper | Cloud Gemini API Wrapper |
-|:---|:---|:---|:---|:---|:---|
-| **Antwort-Extraktion** | Präziser ANSI Truecolor RGB SGR-Filter | ❌ Nur Terminal-Puffer (rohes TUI) | ⚠️ Fragile String-Regex-Muster | ⚠️ Entfernt alle Formatierungen blind | Standard HTTP JSON |
-| **Ausgabe-Abfangen** | Sauberes stdout & strukturiertes JSON (`--json`) | ❌ Nur interaktiver Bildschirm | ⚠️ Unbehandelte Escape-Artefakte | ⚠️ Vermischt stderr/stdout unkontrolliert | Direkte API-Antwort |
-| **Berechtigungsmodi** | Strikte Weitergabe (`--sandbox`, `--skip-permissions`) | Manuelle TUI-Abfrage | ⚠️ Unbehandelte Dialog-Blockaden | ❌ Inkompatibel mit Sicherheitsmodi | Nur IAM / API-Keys |
-| **Modell- & Effort-Gating**| Dynamischer Katalog-Cache & Auto-Aushandlung | Manuelle Fehlermeldung | ❌ Fest verdrahtete Argument-Strings | ❌ Kennt keine Modellparameter | Cloud SDK Endpunkte |
-| **Zombie-Prozess-Schutz** | Kaskadierendes SIGINT/SIGTERM Prozessbaum-Kill | ❌ Verwaiste Terminal-Prozesse | ⚠️ Hohes Risiko verwaister Node-Prozesse | ⚠️ Fragile Timeout-Kills | Entfällt (HTTP-Client) |
-| **Diagnose-Preflight** | Authentifizierungsfreies `--doctor`, `--platform-smoke` | ❌ Bricht beim Start ohne Auth ab | ❌ Keine | ⚠️ Minimaler OS-Check | Nur Netzwerk-Ping |
-| **CJK / Umfangreiche Daten** | Zwei Rückgabepfade (stdout + `--add-dir` Dateisystem) | TUI-Zeilenumbruch-Artefakte | ❌ Beschädigt CJK-Terminal-Bytes | ❌ Terminal-Puffer-Überlauf | Durch HTTP gelöst |
-| **Netzwerk & Privatsphäre** | 100% Local-First / Zero-Egress (`INV-LOCAL-01`) | Direkte LLM-Verbindung | Lokales Skript | Lokales Tool | ❌ Vollständige Cloud-Telemetrie |
-| **Berechtigungsmodell** | Benutzer-Modus ohne Elevation (`INV-PRIV-02`) | Benutzermodus | Benutzermodus | Häufig Pseudo-Root erforderlich | Benutzermodus |
-| **Lizenz-Konformität** | 100% Permissiv (MIT, auditiertes Inventar) | Proprietäre Binärdatei | Ad-hoc | Variable Lizenzen | Proprietäre Cloud-Bedingungen |
+| Dimension / Fähigkeit | companion-for-agy |
+|:---|:---|
+| **Antwort-Extraktion** | Präziser ANSI Truecolor RGB SGR-Filter |
+| **Ausgabe-Abfangen** | Sauberes stdout & strukturiertes JSON (`--json`) |
+| **Berechtigungsmodi** | Strikte Weitergabe (`--sandbox`, `--skip-permissions`) |
+| **Modell- & Effort-Gating**| Dynamischer Katalog-Cache & Auto-Aushandlung |
+| **Zombie-Prozess-Schutz** | Kaskadierendes SIGINT/SIGTERM Prozessbaum-Kill |
+| **Diagnose-Preflight** | Authentifizierungsfreies `--doctor`, `--platform-smoke` |
+| **CJK / Umfangreiche Daten** | Zwei Rückgabepfade (stdout + `--add-dir` Dateisystem) |
+| **Netzwerk & Privatsphäre** | 100% Local-First / Zero-Egress (`INV-LOCAL-01`) |
+| **Berechtigungsmodell** | Benutzer-Modus ohne Elevation (`INV-PRIV-02`) |
+| **Lizenz-Konformität** | 100% Permissiv (MIT, auditiertes Inventar) |
 
 ---
 
@@ -486,8 +481,8 @@ Detaillierte Suchbegriffe, die 5-Wege-Wettbewerbsmatrix und Betriebsmetriken sin
 - **Local-First & Zero-Egress:** Keine Telemetrie, keine Cloud-Zwischenspeicherung.
 - **Benutzermodus (Non-Elevation):** Läuft strikt ohne Administratorprivilegien.
 - **Unterstützte Versionen:** Aktive Sicherheitsunterstützung für `2.1.x` und `2.0.x`.
-- **Reaktions-SLAs:** 48-Stunden Reaktionszeit und 5-Werktage Triage-Zusage.
-- **Meldewege:** Meldung über [GitHub Security Advisories](https://github.com/ellmos-ai/companion-for-agy/security/advisories/new) oder vertraulich per E-Mail an `security@ellmos.ai` sowie `security@open-bricks.org`.
+- **Reaktions-SLAs:** 48-Stunden Reaktionszeit und 5-Werktage Triage-Zielfrist.
+- **Meldewege:** Meldung über [GitHub Security Advisories](https://github.com/ellmos-ai/companion-for-agy/security/advisories/new) oder vertraulich per E-Mail an `kontakt@lukas-geiger-ai.de`.
 
 Vollständige Details finden sich in [SECURITY.md](SECURITY.md).
 

@@ -23,7 +23,7 @@ Furthermore, `companion-for-agy` guarantees:
 7. **ANSI Truecolor Stream Extraction (INV-ANSI-07):** Employs high-precision ANSI SGR regex filters targeting truecolor RGB response streams (`RGB(232,234,237)`) with adaptive caching (`--probe-color`).
 8. **Graceful Process Tree Termination (INV-PROC-08):** Cascades termination signals (SIGINT, SIGTERM) through child process trees, preventing orphaned zombie processes (`node.exe`, `agy`).
 9. **Cross-Platform Diagnostic Preflight (INV-DIAG-09):** Provides comprehensive offline diagnostics (`--doctor`, `--platform-smoke`, `--pty-smoke`) verifying platform prerequisites without requiring Gemini API credentials.
-10. **Dual Return Path Reliability & 48h Security SLA (INV-SLA-10):** Supports dual return paths (stdout for short prompts, `--add-dir` filesystem output for bulky/CJK responses) and guarantees a 48-hour security response SLA with 5-business-day triage commitment.
+10. **Dual Return Path Reliability & 48h Security SLA (INV-SLA-10):** Supports dual return paths (stdout for short prompts, `--add-dir` filesystem output for bulky/CJK responses) and targets a 48-hour security response SLA with 5-business-day triage goal.
 
 ---
 
