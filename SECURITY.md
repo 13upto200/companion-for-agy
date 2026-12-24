@@ -1,5 +1,9 @@
 # Sicherheitsrichtlinie / Security Policy
 
+> **Response times:** This is a small open-source project. All response times named in this repository are goals, not commitments.
+>
+> **Antwortzeiten:** Dies ist ein kleines Open-Source-Projekt. Alle in diesem Repository genannten Antwortzeiten sind Ziele, keine Zusagen.
+
 ## Deutsch
 
 ### Unterstützte Versionen
@@ -30,10 +34,7 @@ Wenn Sie eine Sicherheitslücke oder ein potenzielles Sicherheitsrisiko finden, 
 1. **Kein öffentliches Issue eröffnen** — Bitte veröffentlichen Sie keine Details in öffentlichen Issues oder Diskussionsforen.
 2. **GitHub Security Advisories nutzen (bevorzugt):** [GitHub Security Advisory einreichen](https://github.com/ellmos-ai/companion-for-agy/security/advisories/new)
 3. **Direkter E-Mail-Kontakt:** Alternativ können Sie Sicherheitsberichte direkt an die Maintainer senden:
-   - security@ellmos.ai
-   - security@open-bricks.org (Dachverband / Umbrella Security Contact)
-   - support@lukasgeiger.com
-   - lukas@open-bricks.org
+   - kontakt@lukas-geiger-ai.de
 
 ### Erforderliche Angaben
 
@@ -82,10 +83,7 @@ If you discover a security vulnerability or potential risk, please report it res
 1. **Do not open a public issue** — Please refrain from posting exploit details in public issues or discussions.
 2. **Use GitHub Security Advisories (Preferred):** [Submit a GitHub Security Advisory](https://github.com/ellmos-ai/companion-for-agy/security/advisories/new)
 3. **Direct Email Contact:** Alternatively, submit security reports directly to the maintainers:
-   - security@ellmos.ai
-   - security@open-bricks.org (Umbrella Security Contact)
-   - support@lukasgeiger.com
-   - lukas@open-bricks.org
+   - kontakt@lukas-geiger-ai.de
 
 ### What to Include
 
@@ -99,5 +97,5 @@ Please provide the following information with your report:
 
 Security reports are prioritized with strict response commitments:
 - **Response SLA:** Initial acknowledgment within **48 hours** of submission.
-- **Triage Commitment:** Formal triage, severity assessment, and mitigation roadmap within **5 business days**.
+- **Triage Goal:** Formal triage, severity assessment, and mitigation roadmap within **5 business days**.
 - **Patch Release:** Verified security fixes are expedited via patch releases and documented in GitHub Security Advisories.
